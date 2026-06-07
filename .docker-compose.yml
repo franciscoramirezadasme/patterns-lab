@@ -1,0 +1,17 @@
+services:
+
+  java:
+    build:
+      context: ./java
+    container_name: patterns-java
+    volumes:
+      - ./java:/app
+    working_dir: /app
+
+  python:
+    build:
+      context: ./python
+    container_name: patterns-python
+    volumes:
+      - ./python:/app
+    working_dir: /app

@@ -1,0 +1,28 @@
+# Mac
+.DS_Store
+
+# VSCode
+.vscode/
+
+# IntelliJ
+.idea/
+*.iml
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.*
+
+# Docker
+docker-data/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Java
+target/
+*.class
