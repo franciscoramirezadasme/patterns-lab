@@ -1,17 +1,29 @@
 services:
-
   java:
     build:
       context: ./java
     container_name: patterns-java
     volumes:
-      - ./java:/app
+    - ./java:/app
     working_dir: /app
-
+    networks:
+      default:
+        ipv4_address: ${JAVA_DEFAULT_IP:?Define JAVA_DEFAULT_IP in .env}
   python:
     build:
       context: ./python
     container_name: patterns-python
     volumes:
-      - ./python:/app
+    - ./python:/app
     working_dir: /app
+    networks:
+      default:
+        ipv4_address: ${PYTHON_DEFAULT_IP:?Define PYTHON_DEFAULT_IP in .env}
+networks:
+  default:
+    name: ${NETWORK_DEFAULT_NAME:?Define NETWORK_DEFAULT_NAME in .env}
+    ipam:
+      config:
+      - subnet: ${NETWORK_DEFAULT_SUBNET:?Define NETWORK_DEFAULT_SUBNET in .env}
+        ip_range: ${NETWORK_DEFAULT_DYNAMIC_POOL:?Define NETWORK_DEFAULT_DYNAMIC_POOL in .env}
+        gateway: ${NETWORK_DEFAULT_GATEWAY:?Define NETWORK_DEFAULT_GATEWAY in .env}
